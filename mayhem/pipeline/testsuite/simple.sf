@@ -1,0 +1,90 @@
+/*
+    TODO(john): Need a description of the .sf format here
+*/
+
+pipeline { 
+
+    raster { 
+        primitive: TRIANGLES
+        index_buffer_element_size: UINT32
+    },
+
+    depth {
+        func: LESS 
+    }, 
+
+    shader { 
+    
+        vertex { 
+
+            attributes { 
+
+                /*
+                    Vertex layout required for this pipeline (for input assembler)
+
+                    fields: 
+
+                    POSITION: 	      	float3
+                    TEXCOORD: 	      	float2
+                    TEXCOORD[0 - 12]: 	float2
+                    COLOR:    		uint8[4]
+                    NORMAL:   		float3
+                    TANGENT:  		float4
+                    JOINT:    		float4
+                    WEIGHT:   		float 
+                    FLOAT: 		float
+                    FLOAT2: 		float2
+                    FLOAT3: 		float3
+                    FLOAT4: 		float4
+                */
+
+                POSITION : a_position   
+                TEXCOORD : a_uv         
+                COLOR    : a_color      
+            }, 
+
+            uniforms {
+                mat4 u_mvp;
+                float u_time;
+            },
+
+            out {
+                vec2 uv;
+                vec3 position;
+            },
+
+            code { 
+                void main() {
+                    // gl_Position = u_mvp * vec4(a_position, 1.0);
+                    float l = sin(u_time) * 0.5 + 0.5;
+                    vec2 in_uv = clamp(a_uv, 0.0, 1.0);
+                    float s = 10.0;
+                    vec2 b = vec2(-s * 0.6, -s * 0.25);//-s * 0.5;
+                    in_uv = vec2(1, -1) * (in_uv * s + b) * vec2(2, 2) - vec2(1, 1);
+                    gl_Position = u_mvp * vec4(mix(a_position, vec3(in_uv.x, in_uv.y, 0.0), l), 1.0);
+                    // gl_Position = u_mvp * vec4(a_position, 1.0);
+                    uv = a_uv;
+                    position = a_position;
+                }
+            }
+        },
+
+        fragment { 
+
+            uniforms {
+                sampler2D u_tex;
+            }, 
+            
+            out {
+                vec4 frag_color;            
+            },
+
+            code {
+                void main() {
+                    frag_color = texture(u_tex, uv);
+                    // frag_color = vec4(1.0, 0.0, 0.0, 1.0);
+                }
+            }
+        } 
+    } 
+} 

@@ -1,0 +1,11 @@
+project: savantenvs/gunslinger
+target: label-tag
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/label-tag/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_label_tag
+    libfuzzer: true
+    timeout: 5

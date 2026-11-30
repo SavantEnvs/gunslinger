@@ -1,0 +1,16 @@
+lexer: GS_TOKEN_IDENTIFIER=pipeline GS_TOKEN_LBRACE={ GS_TOKEN_IDENTIFIER=depth GS_TOKEN_COLON=: GS_TOKEN_IDENTIFIER=LESS GS_TOKEN_COMMA=, GS_TOKEN_IDENTIFIER=v GS_TOKEN_COLON=: GS_TOKEN_NUMBER=1.5 GS_TOKEN_RBRACE=} GS_TOKEN_STRING="str"
+lexer_find: 1 c 1
+tag[0]: label='Button' id='Button##btn'
+tag[1]: label='#!hidden' id='#!hidden##id'
+tag[2]: label='plain' id='plain'
+tag[3]: label='a' id='a##'
+ht_empty_exists: 0
+ht: size=99 get42=126 has10=0 sum=14820
+sa: ids=0,1,2,1 size=3 a=11 c=33 d=44
+pq_null_empty: 1
+pq: 10 20 30 40 50
+gltf: ok=1 meshes=1 prims=1 vsz=60 isz=12 v1=(1.0,0.0,0.0,1.0,0.0)
+gfxt_gltf: ok=1 meshes=1 prims=1 count=3
+pipeline: hndl=2 uniforms=3 layout=3 prim=2
+style_sheet: ok=1
+style_inline: ok=1 padding=7,7,7,7 margin0=3 size=120 hover_h=40

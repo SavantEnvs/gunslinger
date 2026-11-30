@@ -1,0 +1,11 @@
+project: savantenvs/gunslinger
+target: gfxt-gltf
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/gfxt-gltf/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_gfxt_gltf
+    libfuzzer: true
+    timeout: 5
